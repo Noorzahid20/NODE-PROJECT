@@ -1,0 +1,278 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.heroSection {
+  padding-block: 3rem;
+  border-bottom: 1px solid $color-outline-variant;
+
+  @include sm {
+    padding-block: 4rem;
+  }
+}
+
+.heroInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.25rem 0.75rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.badgeDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+}
+
+.title {
+  @include type-display-lg;
+  color: $color-on-surface;
+  text-wrap: balance;
+  max-width: 48rem;
+}
+
+.accent {
+  color: $color-primary;
+}
+
+.lead {
+  @include type-body-lg;
+  color: $color-on-surface-variant;
+  max-width: 60ch;
+}
+
+.section {
+  padding-block: 3rem;
+  border-bottom: 1px solid $color-outline-variant;
+
+  @include sm {
+    padding-block: 4rem;
+  }
+}
+
+.sectionInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  @include type-label-md;
+  color: $color-on-surface-variant;
+}
+
+.sectionTitle {
+  @include type-headline-lg;
+  color: $color-on-surface;
+}
+
+.disciplinesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+
+  @include md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.disciplineCard {
+  @include card-surface($radius-md);
+  @include card-lift;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.iconBox {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-default;
+  background-color: $color-surface-container-high;
+  border: 1px solid $color-outline-variant;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-primary;
+}
+
+.cardTitle {
+  @include type-title-lg;
+  color: $color-on-surface;
+}
+
+.cardDesc {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.categoryCard {
+  @include card-surface($radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.categoryTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.categoryEyebrow {
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.categoryIcon {
+  color: $color-primary;
+}
+
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.skillRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $color-outline-variant;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.skillName {
+  @include type-title-md;
+  color: $color-on-surface;
+}
+
+.skillSub {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+}
+
+.tierPill {
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container-low;
+  @include type-label-sm;
+  color: $color-on-surface-variant;
+  flex-shrink: 0;
+}
+
+.tierHighlight {
+  color: $color-primary;
+}
+
+.ctaSection {
+  padding-block: 3rem;
+
+  @include sm {
+    padding-block: 4rem;
+  }
+}
+
+.ctaContainer {
+  @include container;
+}
+
+.ctaBanner {
+  @include card-surface($radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  @include sm {
+    padding: 2.5rem;
+  }
+
+  @include md {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.ctaCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 36rem;
+}
+
+.ctaEyebrow {
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.ctaHeading {
+  @include type-headline-md;
+  color: $color-on-surface;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+
+  @include sm {
+    width: auto;
+  }
+}

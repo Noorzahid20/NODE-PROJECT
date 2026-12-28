@@ -1,0 +1,186 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.section {
+  padding-block: 3rem;
+
+  @include sm {
+    padding-block: 4rem;
+  }
+
+  @include lg {
+    padding-block: 5rem;
+  }
+}
+
+.grid {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+
+  @include lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include lg {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.25rem 0.75rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.badgeDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+}
+
+.title {
+  @include type-display-lg;
+  color: $color-on-surface;
+  text-wrap: balance;
+}
+
+.accent {
+  color: $color-primary;
+}
+
+.lead {
+  @include type-body-lg;
+  color: $color-on-surface-variant;
+}
+
+.infoCard {
+  @include card-surface($radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.infoHeading {
+  @include type-title-lg;
+  color: $color-on-surface;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.infoLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  @include focus-ring;
+
+  &:hover .infoText {
+    color: $color-primary;
+  }
+}
+
+.accentIcon {
+  color: $color-primary;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.infoText {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+  transition: color $duration-state $ease-state;
+}
+
+.socialGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.socialLabel {
+  @include type-label-md;
+  color: $color-on-surface-variant;
+}
+
+.socialList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.socialPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: $radius-full;
+  border: 1px solid #2a2a2a;
+  background-color: rgba(255, 255, 255, 0.02);
+  @include type-label-lg;
+  color: $color-on-surface-variant;
+  transition: transform $duration-card $ease-enter,
+    border-color 200ms $ease-state,
+    background-color 200ms $ease-state,
+    color 200ms $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+  }
+
+  @include reduced-motion {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.socialPrimary {
+  color: $color-primary;
+}
+
+.formCol {
+  @include lg {
+    grid-column: span 7 / span 7;
+  }
+}

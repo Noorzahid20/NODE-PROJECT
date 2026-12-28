@@ -1,0 +1,159 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+@use '../styles/breakpoints' as *;
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  border-radius: $radius-md;
+  padding: 1.5rem;
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2rem;
+  }
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fullSpan {
+  @include sm {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.label {
+  @include type-label-md;
+  color: $color-on-surface;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.leadingIcon {
+  position: absolute;
+  left: 0.875rem;
+  color: $color-on-surface-variant;
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border-radius: $radius-default;
+  background-color: $color-surface-container-low;
+  border: 1px solid $color-outline-variant;
+  padding: 0.75rem 1rem;
+  @include type-body-md;
+  color: $color-on-surface;
+  transition: border-color $duration-state $ease-state, box-shadow $duration-state $ease-state;
+
+  &::placeholder {
+    color: $color-on-surface-variant;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 1px $color-primary;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-error;
+  }
+}
+
+.inputWithIcon {
+  padding-left: 2.75rem;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.fieldError {
+  @include type-label-md;
+  color: $color-error;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+
+  @include sm {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: $radius-default;
+  border: none;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  @include type-label-lg;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @include sm {
+    width: fit-content;
+  }
+}
+
+.feedbackSuccess {
+  @include type-body-md;
+  color: $color-primary;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-default;
+  background-color: rgba($color-primary, 0.08);
+  border: 1px solid rgba($color-primary, 0.35);
+}
+
+.feedbackError {
+  @include type-body-md;
+  color: $color-error;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-default;
+  background-color: rgba($color-error, 0.08);
+  border: 1px solid rgba($color-error, 0.35);
+}

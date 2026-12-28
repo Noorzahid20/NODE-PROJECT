@@ -1,0 +1,173 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.card {
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  border-radius: $radius-xl;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color $duration-state $ease-state, transform $duration-card $ease-enter;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.55);
+  }
+}
+
+.mediaWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-md;
+  border: 1px solid $color-outline-variant;
+  aspect-ratio: 16 / 9;
+  background-color: $color-surface-container-low;
+}
+
+.mediaImg {
+  object-fit: cover;
+  transition: transform $duration-media $ease-enter;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.card:hover .mediaImg {
+  transform: scale(1.04);
+
+  @include reduced-motion {
+    transform: none;
+  }
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.16) 55%, transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0.875rem;
+}
+
+.overlayBadge {
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  background-color: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: $color-on-surface;
+  @include type-label-sm;
+}
+
+.inspectButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  border: none;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.category {
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+}
+
+.title {
+  @include type-title-lg;
+  color: $color-on-surface;
+}
+
+.description {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tag {
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container-low;
+  border: 1px solid $color-outline-variant;
+  @include type-label-sm;
+  color: $color-on-surface-variant;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $color-outline-variant;
+}
+
+.repoLink {
+  @include type-label-md;
+  color: $color-on-surface-variant;
+  transition: color $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.placeholderText {
+  @include type-label-md;
+  color: $color-on-surface-variant;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: $color-primary;
+  @include type-label-md;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    opacity: 0.82;
+  }
+}

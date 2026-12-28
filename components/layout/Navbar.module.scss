@@ -1,0 +1,307 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background-color: rgba($color-surface, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid $color-outline-variant;
+}
+
+.inner {
+  @include container;
+  height: $header-height-mobile;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @include sm {
+    height: $header-height-desktop;
+    gap: 1.5rem;
+  }
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $color-on-surface;
+  flex-shrink: 0;
+  @include focus-ring;
+  border-radius: $radius-full;
+}
+
+@keyframes logoCircleSpin {
+  0%,
+  72% {
+    transform: rotate(0deg) scale(1);
+  }
+  81.5%,
+  89% {
+    transform: rotate(-180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes logoNameReveal {
+  0%,
+  72% {
+    max-width: 13rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  81.5%,
+  89% {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    max-width: 13rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.logoBadge {
+  position: relative;
+  z-index: 10;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba($color-primary, 0.25);
+  animation: logoCircleSpin 9s $ease-reveal infinite;
+  transition: transform 320ms $ease-spring, box-shadow 240ms $ease-state;
+
+  .brandLogo:hover & {
+    animation-play-state: paused;
+    transform: rotate(-10deg) scale(1.08);
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.25);
+  }
+
+  @include reduced-motion {
+    animation: none;
+
+    .brandLogo:hover & {
+      transform: none;
+    }
+  }
+}
+
+.logoNameViewport {
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: logoNameReveal 9s $ease-reveal infinite;
+
+  .brandLogo:hover & {
+    animation-play-state: paused;
+    max-width: 13rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.brandName {
+  @include type-title-lg;
+  color: $color-on-surface;
+  white-space: nowrap;
+}
+
+.brandAccent {
+  color: $color-primary;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+
+  @include md {
+    display: flex;
+  }
+}
+
+.navLink {
+  position: relative;
+  @include type-label-lg;
+  color: $color-on-surface-variant;
+  transition: color $duration-state $ease-state;
+  @include focus-ring;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: $color-primary;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms $ease-enter;
+  }
+
+  &:hover {
+    color: $color-on-surface;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @include reduced-motion {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+.navLinkActive {
+  color: $color-primary;
+
+  &::after {
+    transform: scaleX(1);
+  }
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  @include sm {
+    gap: 0.75rem;
+  }
+}
+
+.statusBadge {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: $radius-full;
+  background-color: $color-primary-container;
+  color: $color-on-primary-container;
+  border: 1px solid $color-outline-variant;
+
+  @include sm {
+    display: inline-flex;
+  }
+}
+
+.statusDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+}
+
+.statusText {
+  @include type-label-sm;
+}
+
+.ctaCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  transition: opacity $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.menuToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  color: $color-on-surface;
+  cursor: pointer;
+  transition: border-color $duration-state $ease-state, color $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.6);
+    color: $color-primary;
+  }
+
+  @include md {
+    display: none;
+  }
+}
+
+.mobileDrawer {
+  border-top: 1px solid $color-outline-variant;
+  background-color: $color-surface-container-low;
+  padding: 1rem;
+
+  @include md {
+    display: none;
+  }
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobileLink {
+  padding: 0.625rem 0.75rem;
+  border-radius: $radius-default;
+  @include type-label-lg;
+  color: $color-on-surface-variant;
+  transition: background-color $duration-state $ease-state, color $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-surface-container;
+    color: $color-primary;
+  }
+}
+
+.mobileLinkActive {
+  color: $color-primary;
+  background-color: $color-surface-container;
+}
+
+.progressBar {
+  height: 2px;
+  background-color: $color-primary;
+  transform-origin: left;
+  transition: transform 100ms linear;
+}

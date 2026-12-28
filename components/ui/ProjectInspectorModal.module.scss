@@ -1,0 +1,227 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+
+  @include sm {
+    padding: 1.5rem;
+  }
+}
+
+.panel {
+  width: 100%;
+  max-width: 48rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: $radius-xl;
+  border: 1px solid $color-outline-variant;
+  background-color: $color-surface-container;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid $color-outline-variant;
+  background-color: $color-surface-container-low;
+}
+
+.eyebrow {
+  @include type-label-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+  display: block;
+}
+
+.title {
+  @include type-title-lg;
+  color: $color-on-surface;
+}
+
+.closeBtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-full;
+  border: 1px solid $color-outline-variant;
+  background-color: $color-surface-container;
+  color: $color-on-surface-variant;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color $duration-state $ease-state, color $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.6);
+    color: $color-primary;
+  }
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+@keyframes kenBurnsPreview {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.stageImg {
+  object-fit: cover;
+}
+
+.stagePlaying {
+  animation: kenBurnsPreview 9s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.playerOverlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.5) 60%, transparent);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 0.375rem;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+  transition: width 200ms linear;
+}
+
+.playerControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.playControlsLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.playToggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-full;
+  border: none;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  @include focus-ring;
+}
+
+.timecode {
+  @include type-label-sm;
+  color: #ffffff;
+}
+
+.demoPill {
+  padding: 0.25rem 0.625rem;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.12);
+  @include type-label-sm;
+  color: #ffffff;
+}
+
+.details {
+  padding: 1.5rem;
+  background-color: $color-surface-container-low;
+  border-top: 1px solid $color-outline-variant;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.highlightBar {
+  padding: 0.625rem 0.875rem;
+  border-radius: $radius-default;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  @include type-label-sm;
+  color: $color-primary;
+  overflow-x: auto;
+}
+
+.notesRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @include sm {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.notes {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+  max-width: 36rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: $radius-default;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  @include type-label-md;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: opacity $duration-state $ease-state;
+  @include focus-ring;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

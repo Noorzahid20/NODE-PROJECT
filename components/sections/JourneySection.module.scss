@@ -1,0 +1,177 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/breakpoints' as *;
+
+.section {
+  padding-block: 4rem;
+  border-bottom: 1px solid $color-outline-variant;
+
+  @include lg {
+    padding-block: $space-section;
+  }
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include lg {
+    grid-column: span 4 / span 4;
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.starburstCircle {
+  width: 10rem;
+  height: 10rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container;
+  border: 1px solid $color-outline-variant;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starburstIcon {
+  color: $color-primary;
+  animation: slowSpin 28s linear infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.summary {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+  max-width: 60ch;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  @include lg {
+    grid-column: span 8 / span 8;
+  }
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  @include type-label-md;
+  color: $color-on-surface-variant;
+}
+
+.heading {
+  @include type-headline-lg;
+  color: $color-on-surface;
+}
+
+.headingAccent {
+  position: relative;
+  display: inline-block;
+  color: $color-primary;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: $color-primary;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 450ms $ease-enter;
+  }
+
+  .section:hover &::after {
+    transform: scaleX(1);
+  }
+
+  @include reduced-motion {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+.card {
+  @include card-surface($radius-md);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2rem;
+  }
+}
+
+.milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.iconCircle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  background-color: $color-surface-container-high;
+  border: 1px solid $color-outline-variant;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-primary;
+  flex-shrink: 0;
+}
+
+.milestoneBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stepLabel {
+  @include type-label-sm;
+  color: $color-primary;
+}
+
+.milestoneTitle {
+  @include type-title-lg;
+  color: $color-on-surface;
+}
+
+.milestoneDesc {
+  @include type-body-md;
+  color: $color-on-surface-variant;
+}
